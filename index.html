@@ -4226,12 +4226,11 @@ class Component extends DCLogic {
       })(),
       infosFTexte: (m && this.state.infosM[m.id]) || '',
       onInfosF: e => { if (m) this.ecrireInfosM(m.id, e.target.value); },
-      // Sur mobile et tablette (≤ 980 px), la fiche défile en entier : la description
-      // prend toute la hauteur de son texte au lieu d'être coupée à 72 px.
+      // Sur tous les écrans, la description prend toute la hauteur de son texte au lieu
+      // d'être coupée à 72 px ; sur ordinateur, c'est le bloc qui la contient qui défile.
       refInfosF: node => {
         if (!node) return;
-        if (window.matchMedia('(max-width:980px)').matches) { node.style.height = 'auto'; node.style.height = Math.max(72, node.scrollHeight) + 'px'; }
-        else node.style.height = '72px';
+        node.style.height = 'auto'; node.style.height = Math.max(72, node.scrollHeight) + 'px';
       },
       keyMissions: replier('missions', keyMissions).items,
       plusMissions: replier('missions', keyMissions).bloc,
