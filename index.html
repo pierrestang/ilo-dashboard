@@ -6,6 +6,17 @@
 <title>ÎLO</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#EBF0F7">
+<script>
+  // Barre d'état du téléphone (heure, batterie) : prend la couleur du fond du mode enregistré dès le chargement, sans passer par le blanc.
+  (function () {
+    var fonds = { jour: '#EBF0F7', beige: '#F4EDE2', nuit: '#4F71A1' }, m;
+    try { m = localStorage.getItem('agentimmo.mode.v1') || (localStorage.getItem('agentimmo.nuit.v1') === '1' ? 'nuit' : 'jour'); } catch (e) {}
+    var c = fonds[m] || fonds.jour;
+    document.documentElement.style.backgroundColor = c;
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', c);
+  })();
+</script>
 <script src="./support.js"></script>
 <script type="module">
   // Pont vers le SDK Firebase modulaire (Auth + Firestore) — nécessaire car
@@ -1391,6 +1402,15 @@ const CLE_ACTUS_RESTAUREES = 'agentimmo.actusrestaurees.v1';
 const VOILE_FOND = 'color-mix(in srgb, var(--fond-page) 58%, transparent)';
 // Modes d'affichage, dans l'ordre où le bouton du coin les fait défiler.
 const MODES = ['jour', 'beige', 'nuit'];
+// Couleur du fond de page de chaque mode, reprise par la barre d'état du téléphone (heure, batterie).
+const FOND_MODE = { jour: '#EBF0F7', beige: '#F4EDE2', nuit: '#4F71A1' };
+function appliquerFondMode(mode) {
+  const c = FOND_MODE[mode] || FOND_MODE.jour;
+  document.documentElement.style.backgroundColor = c;
+  document.body.style.backgroundColor = c;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', c);
+}
 const MIN_LARGEUR_WIDGET = { yanport: 206, missions: 300, rdv: 190, pipeline: 220, news: 240 };
 // ══════ Styles partagés : lignes, cercles, jauges ══════
 const STYLE_LIGNE_TACHE = 'box-sizing:border-box;border:5px solid var(--surface-module,#e8ecf6);border-radius:19px;background:var(--surface-module,#e8ecf6);box-shadow:0 7px 11px -6px var(--ombre-forte,rgba(110,124,152,.42)), 0 -3px 6px -3px var(--reflet-fort,rgba(255,255,255,.7))';
@@ -2015,6 +2035,7 @@ class Component extends DCLogic {
 
   // ══════ Cycle de vie ══════
   componentDidMount() {
+    appliquerFondMode(this.state.mode);
     this.ecrireLibre(this.state.libre);
     if (this.state.libreF) this._sauve = { ...this._sauve, libreF: JSON.stringify(this.state.libreF) };
     this._surQuitter = e => { if (this._dispoSale()) { e.preventDefault(); e.returnValue = ''; } };
@@ -3387,6 +3408,7 @@ class Component extends DCLogic {
   }
 
   componentDidUpdate(prevProps, prevEtat) {
+    if (prevEtat.mode !== this.state.mode) appliquerFondMode(this.state.mode);
     // Trajet déjà autorisé : recalcul automatique quand le prochain rendez-vous (donc l'adresse) change.
     const tr = this.state.trajet || {};
     if (this.state.vue === 'dash' && this._adresseRdv && (tr.etat === 'idle' || tr.etat === 'ok') && tr.adresse !== this._adresseRdv) {
