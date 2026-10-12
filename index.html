@@ -97,6 +97,13 @@ body{font-size:13px;line-height:1.55;font-weight:400;--ombre-carte:0 26px 60px r
   /* Réserve la place des boutons flottants (compte, retour) pour qu'ils ne recouvrent plus les titres */
   main > div:has(> [data-canvas]), main > div:has(> [data-canvas-f]){padding-top:54px !important}
 }
+@media (max-width:979px){
+  /* Boutons du coin (retour, compte) : figés en haut de l'écran pendant le défilement, à plat (sans capsule ni relief) */
+  .coin-retour,.coin-compte{position:fixed !important;top:calc(12px + env(safe-area-inset-top,0px)) !important;padding:0 !important;background:transparent !important;box-shadow:none !important}
+  .coin-retour{left:14px !important}
+  .coin-compte{right:14px !important}
+  .coin-retour button{box-shadow:none !important}
+}
 @media (min-width:981px){
   /* Écran principal (et fiche) : aucun défilement vertical, le canevas s'adapte à la fenêtre */
   main > div:has(> [data-canvas]), main > div:has(> [data-canvas-f]){overflow-y:hidden !important}
@@ -106,8 +113,8 @@ body{font-size:13px;line-height:1.55;font-weight:400;--ombre-carte:0 26px 60px r
   [data-canvas],[data-canvas-f]{max-width:640px;margin-left:auto;margin-right:auto}
 }
 @media (max-width:600px){
-  .fond-modale{align-items:flex-end}
-  .fond-modale > .verre,.fond-modale > .modale-visite{width:100% !important;max-width:100% !important;max-height:92vh !important;max-height:92dvh !important;border-radius:24px 24px 0 0 !important;padding-bottom:calc(var(--pad-t,18px) + env(safe-area-inset-bottom,0px)) !important;animation:monteFeuille .22s ease both !important}
+  .fond-modale{align-items:flex-end;padding:0 14px calc(14px + env(safe-area-inset-bottom,0px))}
+  .fond-modale > .verre,.fond-modale > .modale-visite{width:100% !important;max-width:100% !important;max-height:calc(92vh - 14px) !important;max-height:calc(92dvh - 14px) !important;border-radius:24px !important;animation:monteFeuille .22s ease both !important}
   .visite-champ{height:24px;font-size:15px}
   .modale-visite .sel-jour{height:42px !important;width:42px !important;font-size:15px !important}
   .modale-visite .sel-nav{width:36px !important;height:36px !important}
@@ -200,11 +207,11 @@ textarea[placeholder="Informations complémentaires"]::placeholder{color:var(--t
   <main style="flex:1;min-width:0;display:flex;flex-direction:column;position:relative;z-index:1;overflow:hidden">
 
     <sc-if value="{{ vueFiche }}" hint-placeholder-val="{{ false }}">
-      <div style="position:absolute;top:10px;left:10px;z-index:20;display:flex;box-sizing:border-box;padding:5px;border-radius:999px;background:var(--cadre-barre,var(--surface-module,#e8ecf6));box-shadow:var(--relief)">
+      <div class="coin-retour" style="position:absolute;top:10px;left:10px;z-index:20;display:flex;box-sizing:border-box;padding:5px;border-radius:999px;background:var(--cadre-barre,var(--surface-module,#e8ecf6));box-shadow:var(--relief)">
         <button onClick="{{ fermerFiche }}" title="Revenir au dashboard" aria-label="Revenir au dashboard" style="{{ nuit.boutonStyle }}"><i class="ph ph-arrow-left" style="font-size:12px"></i></button>
       </div>
     </sc-if>
-    <header style="position:absolute;top:10px;right:10px;z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;box-sizing:border-box;padding:5px;border-radius:999px;background:var(--cadre-barre,var(--surface-module,#e8ecf6));box-shadow:var(--relief)">
+    <header class="coin-compte" style="position:absolute;top:10px;right:10px;z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;box-sizing:border-box;padding:5px;border-radius:999px;background:var(--cadre-barre,var(--surface-module,#e8ecf6));box-shadow:var(--relief)">
       <div style="position:relative;display:flex">
         <button onClick="{{ onCompteBouton }}" title="Compte et synchronisation" aria-label="Compte et synchronisation" style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;padding:0;cursor:pointer;overflow:hidden;border:0;background:transparent;color:var(--color-neutral-500);box-shadow:inset 0 1px 1.5px var(--ombre-creux,rgba(40,60,90,.1)), 0 1px 2px var(--ombre-legere,rgba(60,80,120,.14))">
           <sc-if value="{{ compteAvatarVisible }}" hint-placeholder-val="{{ false }}">
@@ -671,7 +678,7 @@ textarea[placeholder="Informations complémentaires"]::placeholder{color:var(--t
             <div style="height:4px;flex:none"></div>
             <div style="flex:1;min-height:0;overflow-y:auto;padding:2px 0 6px">
             <div style="height:6px;flex:none"></div>
-            <textarea value="{{ infosFTexte }}" onChange="{{ onInfosF }}" placeholder="Informations complémentaires" spellcheck="false" style="position:relative;z-index:2;display:block;width:100%;box-sizing:border-box;flex:none;height:72px;resize:none;padding:2px 0;border-radius:0;border:none;background:transparent;color:var(--texte-fort,#000);font-family:inherit;font-size:13px;font-weight:500;line-height:1.35;letter-spacing:normal;outline:none"></textarea>
+            <textarea ref="{{ refInfosF }}" value="{{ infosFTexte }}" onChange="{{ onInfosF }}" placeholder="Informations complémentaires" spellcheck="false" style="position:relative;z-index:2;display:block;width:100%;box-sizing:border-box;flex:none;height:72px;resize:none;padding:2px 0;border-radius:0;border:none;background:transparent;color:var(--texte-fort,#000);font-family:inherit;font-size:13px;font-weight:500;line-height:1.35;letter-spacing:normal;outline:none"></textarea>
             </div>
           
             </sc-if>
@@ -1108,7 +1115,7 @@ textarea[placeholder="Informations complémentaires"]::placeholder{color:var(--t
   </sc-if>
   <sc-if value="{{ !compteConnecte }}" hint-placeholder-val="{{ false }}">
   <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;padding:56px 26px;text-align:center">
-    <img src="favicon.png" alt="ÎLO" width="220" height="220" style="display:block;width:220px;height:220px;object-fit:contain;border:0;outline:0;box-shadow:none;background:transparent;animation:tourneSurElle 48s linear infinite">
+    <img src="favicon.png" alt="ÎLO" width="220" height="220" style="display:block;width:220px;height:220px;object-fit:contain;border:0;outline:0;box-shadow:none;background:transparent">
     <div style="position:absolute;left:50%;bottom:56px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;width:340px;max-width:100%">
       <button onClick="{{ onCompteConnecter }}" aria-label="Se connecter avec Google" title="Se connecter avec Google" class="btn-icone-20" style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;flex:none;padding:0;box-sizing:border-box;border-radius:50%;border:0;background:rgba(120,138,176,.1);color:inherit;cursor:pointer;box-shadow:inset 0 1px 1.5px var(--ombre-creux,rgba(40,60,90,.06))"><i class="ph ph-google-logo" style="font-size:26px"></i></button>
       <sc-if value="{{ compteMessageVisible }}" hint-placeholder-val="{{ false }}">
@@ -1382,6 +1389,8 @@ const CLE_ACTUS_RESTAUREES = 'agentimmo.actusrestaurees.v1';
 // et les listes (Mandats, Actualités) ne seraient plus lisibles.
 // Voile de la couleur du fond posé sur un fond d'écran importé (jour et nuit) : adoucit l'image pour que les textes restent lisibles.
 const VOILE_FOND = 'color-mix(in srgb, var(--fond-page) 58%, transparent)';
+// Modes d'affichage, dans l'ordre où le bouton du coin les fait défiler.
+const MODES = ['jour', 'beige', 'nuit'];
 const MIN_LARGEUR_WIDGET = { yanport: 206, missions: 300, rdv: 190, pipeline: 220, news: 240 };
 // ══════ Styles partagés : lignes, cercles, jauges ══════
 const STYLE_LIGNE_TACHE = 'box-sizing:border-box;border:5px solid var(--surface-module,#e8ecf6);border-radius:19px;background:var(--surface-module,#e8ecf6);box-shadow:0 7px 11px -6px var(--ombre-forte,rgba(110,124,152,.42)), 0 -3px 6px -3px var(--reflet-fort,rgba(255,255,255,.7))';
@@ -1837,7 +1846,8 @@ class Component extends DCLogic {
     modeleSel: (() => { try { const n = Number(localStorage.getItem('agentimmo.modele.actif.v1')); return n === 1 || n === 2 ? n : null; } catch (e) { return null; } })(),
     dispoOuverte: false,
     enregEtat: null,
-    modeNuit: (() => { try { return localStorage.getItem('agentimmo.nuit.v1') === '1'; } catch (e) { return false; } })()
+    // Mode d'affichage : 'jour', 'beige' (crème du logo) ou 'nuit' ; reprend l'ancien réglage jour/nuit s'il n'y a pas encore de choix enregistré.
+    mode: (() => { try { const m = localStorage.getItem('agentimmo.mode.v1'); if (MODES.includes(m)) return m; return localStorage.getItem('agentimmo.nuit.v1') === '1' ? 'nuit' : 'jour'; } catch (e) { return 'jour'; } })()
   };
 
   // ══════ Création et modification de mandat (lecture du PDF comprise) ══════
@@ -3867,7 +3877,22 @@ class Component extends DCLogic {
         // Relief de jour : reflet blanc plein, ombres un peu plus marquées qu'avant (0,42 → 0,52 ; 0,12 → 0,17). --ombre-creux n'est volontairement pas défini ici : chaque élément garde sa propre intensité d'ombre intérieure.
         '--reflet-fort:rgba(255,255,255,.95)', '--ombre-forte:rgba(98,112,144,.52)', '--ombre-legere:rgba(98,112,144,.17)',
         // Mode nuit : fond sombre (sans excès), widgets plus clairs que le fond, typographies en blanc ; les cercles gardent leurs couleurs.
-        ...(this.state.modeNuit ? [
+        // Mode beige : beige chaud peu saturé (chroma ≈ 6 au lieu de 14) dans la teinte du crème du logo, comme les fonds « sépia » des liseuses :
+        // moins d'éblouissement qu'un blanc pur sans virer au jaune. Textes contrastés (WCAG AAA ≥ 7:1 pour le texte, AA ≥ 4,5:1 pour le tertiaire),
+        // accent bordeaux du logo ; reliefs et gorges en gris chauds (greige).
+        ...(this.state.mode === 'beige' ? [
+          '--fond-page:#F4EDE2', '--fond-widget:#F4EDE2', '--surface-module:#EDE5D8', '--cadre-barre:#EDE5D8',
+          '--color-text:#2e1f1a', '--titre:#24120f', '--texte-fort:#24120f',
+          '--color-divider:rgba(60,40,28,.13)',
+          '--color-neutral-400:#2e1f1a', '--color-neutral-500:#5a463c', '--color-neutral-600:#6e5a4e',
+          '--color-neutral-700:rgba(60,40,28,.28)', '--color-neutral-800:rgba(60,40,28,.16)',
+          '--voile:rgba(60,40,28,.05)', '--voile-hover:rgba(60,40,28,.09)',
+          '--color-accent-400:#7a0620',
+          '--ombre-carte:0 26px 60px rgba(90,68,46,.16), inset 0 1px 0 rgba(255,255,255,.55)',
+          '--reflet-fort:rgba(255,253,249,.95)', '--ombre-forte:rgba(128,106,82,.50)', '--ombre-legere:rgba(128,106,82,.16)',
+          '--gorge-fond:linear-gradient(180deg,#a89a87 0%,#ab9d8a 8%,#b2a592 25%,#b8ab99 40%,#bdb09f 55%,#c0b4a3 80%,#c2b6a5 92%,#b8ac9b 100%)'
+        ] : []),
+        ...(this.state.mode === 'nuit' ? [
           // Mode nuit : mêmes composants, teintes plus claires (bleu ardoise moyen) pour que le verre, le néomorphisme et les reliefs restent lisibles :
           // page < widget < module < cadre de barre (chaque niveau plus clair), ombres bleu nuit visibles sur ces fonds, reflets du bord haut nets ; textes blancs.
           '--fond-page:#4F71A1', '--fond-widget:#4F71A1', '--surface-module:#5174A5', '--cadre-barre:#5577A8',
@@ -3943,17 +3968,18 @@ class Component extends DCLogic {
         visible: !!this._adresseRdv,
         url: this._adresseRdv ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(this._adresseRdv)}&travelmode=driving` : ''
       },
+      // Bouton du coin : fait défiler jour → beige → nuit ; l'icône annonce le mode suivant.
       nuit: (() => {
-        const actif = !!this.state.modeNuit;
+        const suivant = MODES[(MODES.indexOf(this.state.mode) + 1) % MODES.length];
         return {
-          actif,
-          icone: actif ? 'ph ph-sun' : 'ph ph-moon',
-          aide: actif ? 'Revenir au mode jour' : 'Activer le mode nuit',
+          actif: this.state.mode !== 'jour',
+          icone: { jour: 'ph ph-sun', beige: 'ph ph-coffee', nuit: 'ph ph-moon' }[suivant],
+          aide: { jour: 'Revenir au mode jour', beige: 'Passer au mode beige', nuit: 'Passer au mode nuit' }[suivant],
           boutonStyle: `display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;cursor:pointer;outline:none;${rondCouleur(...PAL.gris)}`,
           onToggle: () => this.setState(s => {
-            const modeNuit = !s.modeNuit;
-            try { localStorage.setItem('agentimmo.nuit.v1', modeNuit ? '1' : '0'); } catch (e) {}
-            return { modeNuit };
+            const mode = MODES[(MODES.indexOf(s.mode) + 1) % MODES.length];
+            try { localStorage.setItem('agentimmo.mode.v1', mode); } catch (e) {}
+            return { mode };
           })
         };
       })(),
@@ -4200,6 +4226,13 @@ class Component extends DCLogic {
       })(),
       infosFTexte: (m && this.state.infosM[m.id]) || '',
       onInfosF: e => { if (m) this.ecrireInfosM(m.id, e.target.value); },
+      // Sur mobile et tablette (≤ 980 px), la fiche défile en entier : la description
+      // prend toute la hauteur de son texte au lieu d'être coupée à 72 px.
+      refInfosF: node => {
+        if (!node) return;
+        if (window.matchMedia('(max-width:980px)').matches) { node.style.height = 'auto'; node.style.height = Math.max(72, node.scrollHeight) + 'px'; }
+        else node.style.height = '72px';
+      },
       keyMissions: replier('missions', keyMissions).items,
       plusMissions: replier('missions', keyMissions).bloc,
       plusTodo: replier('todo', todos).bloc,
@@ -4359,7 +4392,7 @@ class Component extends DCLogic {
       restaurerActusAide: 'Réinitialiser : remettre tous les articles en non lu',
       restaurerActusStyle: `width:22px;height:22px;flex:none;padding:0;box-sizing:border-box;border-radius:50%;border:0;background:rgba(120,138,176,.1);color:inherit;box-shadow:inset 0 1px 1.5px var(--ombre-creux,rgba(40,60,90,.06));${FONTE_ROND}`,
       ligneTacheStyle: `display:flex;align-items:center;gap:10px;min-height:38px;padding:0 0 0 12px;${STYLE_LIGNE_TACHE}`,
-      titreBandeauStyle: `position:relative;z-index:2;display:flex;align-items:center;gap:6px;box-sizing:border-box;height:38px;margin:calc(var(--pad-t, 18px) * -1) calc(var(--pad-x, 20px) * -1) 12px;padding:0 8px 0 var(--pad-x, 20px);border-radius:0 0 19px 19px;background:var(--surface-module,#e8ecf6);box-shadow:0 8px 12px -7px var(--ombre-forte,rgba(110,124,152,.42));pointer-events:none;flex:none`,
+      titreBandeauStyle: `position:relative;z-index:2;display:flex;align-items:center;gap:6px;box-sizing:border-box;height:38px;margin:calc(var(--pad-t, 18px) * -1) calc(var(--pad-x, 20px) * -1) 12px;padding:0 8px 0 var(--pad-x, 20px);border-radius:23px 23px 19px 19px;background:var(--surface-module,#e8ecf6);box-shadow:0 8px 12px -7px var(--ombre-forte,rgba(110,124,152,.42));pointer-events:none;flex:none`,
       // Cold Call : compteur et bouton Y dans un même encadré, au style d'une ligne de tâche
       // Bouton Y (lien Yanport) : même cercle que les autres boutons du compteur, simple lettre
       yanportStyle: `display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;text-decoration:none;${rondCouleur(...PAL.bleu)}`,
